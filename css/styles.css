@@ -906,6 +906,10 @@ h1, h2, h3, h4 {
   margin-bottom: 1.25rem;
 }
 
+.timeline-content .focus-list {
+  margin-bottom: 1.25rem;
+}
+
 .timeline-highlights {
   display: flex;
   flex-wrap: wrap;
@@ -925,6 +929,10 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+
+.certifications-grid.certifications-single {
+  grid-template-columns: minmax(0, 420px);
 }
 
 .cert-card {

@@ -2,10 +2,10 @@ const API_BASE_URL = 'https://portfolio-2a9m.onrender.com';
 
 const PROJECT_DATA = {
   'docme': {
-    badge: 'FastAPI · LangGraph · Supabase · Solo Project',
+    badge: 'FastAPI · LangChain · LangGraph · PostgreSQL · pgvector',
     year: 'Featured Project',
-    title: 'DocMe — AI Document Research Platform',
-    summary: 'An AI-powered document research and question-answering platform that helps users retrieve information from uploaded documents through conversational interaction.',
+    title: 'DocMe — Research & Document Intelligence Platform',
+    summary: 'An AI-powered document intelligence platform enabling document sharing, semantic search, and conversational question answering.',
     architecture: `[Client Browser (Vercel CDN)]
               │
       (HTTPS / SSE Streaming)
@@ -29,24 +29,23 @@ const PROJECT_DATA = {
               │ (Durable Cloud Storage)
 [Supabase Storage ('documents' bucket)]`,
     decisions: [
-      'Engineered an end-to-end document research and intelligence platform enabling conversational Q&A over complex PDF, DOCX, and TXT files.',
+      'Built an AI-powered document intelligence platform enabling document sharing, semantic search, and conversational question answering.',
+      'Engineered a Retrieval-Augmented Generation (RAG) pipeline for PDF/DOCX processing, embedding generation, and semantic retrieval using PostgreSQL with pgvector.',
+      'Developed FastAPI services for authentication, document management, comments, and access control; integrated LangGraph and Gemini for context-aware answers with source citations.',
       'Implemented semantic chunking with token overlaps and generated 768-dimensional vector embeddings via Google Gemini (text-embedding-004).',
-      'Configured PostgreSQL with pgvector for persistent relational data and high-dimensional vector storage with cosine similarity indexing.',
-      'Designed multi-step agentic workflows using LangGraph state graphs to retrieve relevant document chunks and synthesize grounded answers with page-level citations.',
       'Implemented real-time Server-Sent Events (SSE) streaming for live, token-by-token answer generation in the conversational chat interface.',
-      'Integrated Supabase Storage for persistent cloud object storage paired with local container caching across server deployments.',
-      'Enforced strict access control distinguishing private vs. public documents, document ownership, and secure JWT authentication.'
+      'Integrated Supabase Storage for persistent cloud object storage paired with local container caching across server deployments.'
     ],
-    tech: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'PostgreSQL', 'pgvector', 'SQLAlchemy', 'Gemini', 'Supabase', 'Render', 'Vercel'],
+    tech: ['FastAPI', 'LangChain', 'LangGraph', 'PostgreSQL', 'pgvector', 'Gemini', 'Supabase', 'SQLAlchemy', 'Render', 'Vercel'],
     github: 'https://github.com/Vinay-1774/DocMe',
     live: 'https://docme-frontend.vercel.app/'
   },
 
   'terminal-chat': {
-    badge: 'FastAPI · WebSockets · Solo Project',
+    badge: 'Python · FastAPI · WebSockets · Redis',
     year: 'Featured Project',
-    title: 'NChat — Private Messaging Application',
-    summary: 'A real-time private messaging application featuring WebSocket communication, asynchronous backend processing, and database-backed message handling.',
+    title: 'Nexus — Real-time Chat Application',
+    summary: 'A terminal-based private chat application built with FastAPI and WebSockets, enabling real-time communication between users.',
     architecture: `[Client / WebSocket Handshake] ───> [FastAPI WebSocket Endpoint]
                                               │
                                      [ConnectionManager]
@@ -66,14 +65,13 @@ const PROJECT_DATA = {
                                               ▼
                                 [Redis State + async SQLAlchemy + SQLite]`,
     decisions: [
-      'Built a real-time private messaging application featuring WebSocket communication, asynchronous backend processing, and database-backed message handling.',
-      'Designed a ConnectionManager with isolated user, lobby, and room registries to prevent cross-talk and maintain clean channel separation.',
+      'Built a terminal-based private chat application using FastAPI and WebSockets, enabling real-time communication between users.',
+      'Implemented isolated private chat rooms, connection management, online-user tracking, and live status broadcasts.',
+      'Handled concurrent messaging and disconnections using Python asyncio; integrated Redis, duplicate username validation, and session management.',
       'Implemented deterministic symmetric room IDs using sorted user pairs, ensuring a single consistent room for any user pair.',
-      'Used asyncio coroutines to concurrently handle message transmission and reception with graceful disconnect and cancel handling.',
-      'Added lobby-wide online user status broadcasts, duplicate session detection, and room management commands (/leave, /quit).',
       'Configured Redis and async database connections via pydantic-settings for scalable messaging state.'
     ],
-    tech: ['Python', 'FastAPI', 'WebSockets', 'async SQLAlchemy', 'Redis', 'SQLite (aiosqlite)', 'pydantic-settings', 'asyncio'],
+    tech: ['Python', 'FastAPI', 'WebSockets', 'Redis', 'SQLAlchemy', 'SQLite', 'asyncio', 'pydantic-settings'],
     github: 'https://github.com/Vinay-1774/Nexus-Let-s-connect'
   }
 };
@@ -206,6 +204,9 @@ class ScrollFadeEngine {
       '#experience .section-header',
       '#experience .timeline',
       '#experience .timeline-item',
+      '#education .section-header',
+      '#education .timeline',
+      '#education .timeline-item',
       '#certifications .section-header',
       '#certifications .cert-card',
       '#contact .section-header',
